@@ -170,7 +170,7 @@ namespace SuperPutty.Scp
             //fix: use the parameter "password"
             if (!string.IsNullOrEmpty(password) && SuperPuTTY.Settings.AllowPlainTextPuttyPasswordArg)
             {
-                sb.AppendFormat("-pw {0} ", password);
+                sb.AppendFormat("-pw {0} ", SuperPutty.Utils.PuttyStartInfo.QuoteArg(password));
             }
             
             if (!string.IsNullOrEmpty(session.ExtraArgs.ToString()))
@@ -240,9 +240,12 @@ namespace SuperPutty.Scp
             {
                 sb.Append("-load \"").Append(session.PuttySession).Append("\" ");
             }
-            if (!String.IsNullOrEmpty(password))
+            //only send the password if AllowPlainTextPuttyPasswordArg is checked
+            if (!String.IsNullOrEmpty(password) && !SuperPuTTY.Settings.AllowPlainTextPuttyPasswordArg)
+                Log.Warn("SuperPuTTY is set to NOT allow the use of the -pw <password> argument, this can be overriden in Tools -> Options -> GUI");
+            if (!String.IsNullOrEmpty(password) && SuperPuTTY.Settings.AllowPlainTextPuttyPasswordArg)
             {
-                sb.Append("-pw ").Append(password).Append(" ");
+                sb.Append("-pw ").Append(SuperPutty.Utils.PuttyStartInfo.QuoteArg(password)).Append(" ");
             }
             if (!string.IsNullOrEmpty(session.ExtraArgs.ToString()))
             {
