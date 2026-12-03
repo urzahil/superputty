@@ -992,7 +992,7 @@ namespace SuperPutty
 
         private void superPuttyWebsiteToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            Process.Start("https://github.com/jimradford/superputty/");
+            Process.Start("https://github.com/urzahil/superputty/");
         }
 
         private void helpToolStripMenuItem1_Click(object sender, EventArgs e)
@@ -1006,7 +1006,7 @@ namespace SuperPutty
                 DialogResult result = MessageBox.Show("Local documentation could not be found. Would you like to view the documentation online instead?", "Documentation Not Found", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
                 if (result == DialogResult.Yes)
                 {
-                    Process.Start("https://github.com/jimradford/superputty/wiki/Documentation");
+                    Process.Start("https://github.com/urzahil/superputty/wiki/Documentation");
                 }
             }
         }
@@ -1802,7 +1802,7 @@ namespace SuperPutty
             Log.Info("Checking for application update");
             try {
                 httpRequest httpUpdateRequest = new httpRequest();
-                httpUpdateRequest.MakeRequest("https://api.github.com/repos/jimradford/superputty/releases/latest", delegate (bool success, string content)
+                httpUpdateRequest.MakeRequest("https://api.github.com/repos/urzahil/superputty/releases/latest", delegate (bool success, string content)
                 {
                     if (success)
                     {
